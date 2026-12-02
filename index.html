@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>গিয়ার – যন্ত্রের ঘূর্ণায়মান হৃদয়</title>
+<style>
+:root{
+  box-sizing:border-box;
+  --bg:#eef1f4; --surface:#ffffff; --ink:#1b2430; --muted:#5d6b7a;
+  --steel:#3d5a73; --brass:#b8860b; --line:#d5dbe2; --gear1:#8aa1b5; --gear2:#3d5a73;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12171d; --surface:#1b222b; --ink:#e8edf2; --muted:#9aa8b6;
+    --steel:#7fa3c2; --brass:#e0b04a; --line:#2c3743; --gear1:#4f6a82; --gear2:#9bbbd6;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1b222b; --ink:#e8edf2; --muted:#9aa8b6;
+  --steel:#7fa3c2; --brass:#e0b04a; --line:#2c3743; --gear1:#4f6a82; --gear2:#9bbbd6;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",system-ui,sans-serif;line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;
+  max-width:720px;margin:0 auto}
+.logo{font-weight:700;font-size:1.15rem;color:var(--steel);display:flex;gap:8px;align-items:center}
+.btn{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-weight:600}
+.btn.primary{background:var(--steel);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--steel);border:1.5px solid var(--steel)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:8px 20px 40px}
+.hero{text-align:center;padding:12px 0 8px}
+.gear-wrap{width:min(78vw,320px);margin:0 auto}
+.gear-wrap svg{width:100%;height:auto;display:block}
+.spin{animation:spin 24s linear infinite;transform-origin:50% 50%;transform-box:fill-box}
+.spin.rev{animation-duration:12s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+h1{font-size:clamp(1.9rem,8vw,2.8rem);line-height:1.25;margin:10px 0 6px;color:var(--steel)}
+.lead{color:var(--muted);font-size:1.05rem;margin:0 auto 20px;max-width:34ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:26px}
+.card h2{margin:0 0 8px;font-size:1.25rem;color:var(--brass)}
+.card p{margin:0 0 10px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.facts div{border-left:3px solid var(--brass);padding-left:10px;font-size:.95rem}
+a.wiki{color:var(--steel);font-weight:700}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);
+  width:min(92vw,380px);padding:24px}
+dialog::backdrop{background:rgba(10,15,20,.6)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);
+  background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;margin-top:18px}
+.row .btn{flex:1}
+.msg{min-height:1.4em;margin:10px 0 0;color:#c0392b;font-size:.92rem}
+.welcome{background:var(--brass);color:#1b1b1b;text-align:center;padding:8px;font-weight:600;display:none}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 28px}
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome" role="status"></div>
+<header>
+  <div class="logo">⚙️ গিয়ার</div>
+  <button class="btn ghost" id="loginBtn" type="button">লগ ইন</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="gear-wrap" aria-label="দুটি গিয়ারের ছবি" role="img">
+      <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+        <g class="spin" id="g1"></g>
+        <g class="spin rev" id="g2"></g>
+      </svg>
+    </div>
+    <h1>গিয়ার: ঘূর্ণনের শক্তি</h1>
+    <p class="lead">দাঁতে দাঁত মিলিয়ে গতি আর বল এক জায়গা থেকে আরেক জায়গায় পৌঁছে দেয় গিয়ার।</p>
+    <div class="actions">
+      <a class="btn primary" href="https://en.wikipedia.org/wiki/Gear" target="_blank" rel="noopener" style="text-decoration:none">উইকিপিডিয়ায় পড়ুন</a>
+      <button class="btn ghost" id="loginBtn2" type="button">লগ ইন করুন</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>গিয়ার কী?</h2>
+    <p>গিয়ার হলো দাঁতযুক্ত ঘূর্ণায়মান চাকা। দুটি গিয়ারের দাঁত পরস্পর আটকে গেলে একটি ঘুরলে অন্যটিও ঘোরে। এভাবে ঘূর্ণনের গতি, দিক ও টর্ক বদলানো যায়।</p>
+    <div class="facts">
+      <div>ঘড়ি, সাইকেল ও গাড়ির ইঞ্জিনে ব্যবহার হয়</div>
+      <div>ছোট গিয়ার দ্রুত ঘোরে, বড় গিয়ার ধীরে কিন্তু বেশি বলে</div>
+      <div>পাশাপাশি দুটি গিয়ার উল্টো দিকে ঘোরে</div>
+      <div>দাঁতের সংখ্যা দিয়ে গিয়ার অনুপাত বের হয়</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>আরও জানুন</h2>
+    <p>গিয়ারের প্রকারভেদ, ইতিহাস ও গণিত নিয়ে বিস্তারিত পড়তে দেখুন:
+      <a class="wiki" href="https://en.wikipedia.org/wiki/Gear" target="_blank" rel="noopener">en.wikipedia.org/wiki/Gear</a></p>
+  </section>
+</main>
+
+<footer>© ২০২৬ গিয়ার পেজ</footer>
+
+<dialog id="dlg">
+  <h2 style="margin:0 0 4px;color:var(--steel)">লগ ইন</h2>
+  <p style="margin:0;color:var(--muted);font-size:.92rem">আপনার ইমেইল ও পাসওয়ার্ড দিন।</p>
+  <label for="em">ইমেইল</label>
+  <input id="em" type="email" autocomplete="email" placeholder="you@example.com">
+  <label for="pw">পাসওয়ার্ড</label>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর">
+  <p class="msg" id="msg" role="alert"></p>
+  <div class="row">
+    <button class="btn ghost" id="cancel" type="button">বাতিল</button>
+    <button class="btn primary" id="submit" type="button">লগ ইন</button>
+  </div>
+</dialog>
+
+<script>
+function gearPath(cx,cy,teeth,rOut,rIn,rHole){
+  var pts=[],step=2*Math.PI/teeth,i,a;
+  for(i=0;i<teeth;i++){
+    a=i*step;
+    [[0,rIn],[0.18,rOut],[0.5,rOut],[0.68,rIn]].forEach(function(p){
+      var t=a+p[0]*step;
+      pts.push((cx+p[1]*Math.cos(t)).toFixed(1)+","+(cy+p[1]*Math.sin(t)).toFixed(1));
+    });
+  }
+  var d="M"+pts.join("L")+"Z";
+  d+="M"+(cx+rHole)+","+cy+"A"+rHole+","+rHole+" 0 1,0 "+(cx-rHole)+","+cy+"A"+rHole+","+rHole+" 0 1,0 "+(cx+rHole)+","+cy+"Z";
+  return d;
+}
+function mk(id,cx,cy,teeth,ro,ri,rh,fill){
+  var g=document.getElementById(id);
+  var p=document.createElementNS("http://www.w3.org/2000/svg","path");
+  p.setAttribute("d",gearPath(cx,cy,teeth,ro,ri,rh));
+  p.setAttribute("fill",fill);p.setAttribute("fill-rule","evenodd");
+  g.appendChild(p);
+  var c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+  c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",rh+10);
+  c.setAttribute("fill","none");c.setAttribute("stroke","var(--brass)");c.setAttribute("stroke-width","4");
+  g.appendChild(c);
+}
+mk("g1",120,130,14,100,82,28,"var(--gear2)");
+mk("g2",245,215,9,62,48,18,"var(--gear1)");
+
+var dlg=document.getElementById("dlg"),msg=document.getElementById("msg");
+function openDlg(){msg.textContent="";dlg.showModal();}
+document.getElementById("loginBtn").onclick=openDlg;
+document.getElementById("loginBtn2").onclick=openDlg;
+document.getElementById("cancel").onclick=function(){dlg.close();};
+document.getElementById("submit").onclick=function(){
+  var e=document.getElementById("em").value.trim(),p=document.getElementById("pw").value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){msg.textContent="সঠিক ইমেইল দিন।";return;}
+  if(p.length<6){msg.textContent="পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";return;}
+  dlg.close();
+  var w=document.getElementById("welcome");
+  w.textContent="স্বাগতম, "+e.split("@")[0]+"! আপনি লগ ইন করেছেন।";
+  w.style.display="block";
+  var b=document.getElementById("loginBtn");b.textContent="লগ আউট";
+  b.onclick=function(){w.style.display="none";b.textContent="লগ ইন";b.onclick=openDlg;};
+  document.getElementById("loginBtn2").style.display="none";
+};
+</script>
+</body>
+</html>
